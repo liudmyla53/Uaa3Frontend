@@ -29,7 +29,8 @@ export async function cancelReservation(reservationId) {
       authorization: `Bearer ${token}`
     }
   });
-  return response.data;
+  // CORRECTIF : L'API renvoie un statut 204 (No Content).
+  return reservationId;
 }
 
 export async function createReservation(data) {

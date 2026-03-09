@@ -25,11 +25,13 @@ function ReservationListPageInner({ reservationPromise, onCancel }) {
   const [isPending, startTransition] = useTransition();
 
   const handleCancel = async (id) => {
-    const result = await cancelReservation(id);
+    //CORRECTIF
+   await cancelReservation(id);
 
     startTransition(() => {
       onCancel();
-      toast(`Reservation supprimée pour la salle ${result.room.name}`);;
+      // CORRECTIF 
+      toast(`Reservation supprimée pour la salle `);;
     });
   };
 
